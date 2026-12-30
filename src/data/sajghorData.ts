@@ -4,8 +4,9 @@
  * Edit every configurable value from this one file.
  *
  * PHOTOS - real WebP photos live in public/images/. To swap one, replace
- * the file (keep the same name) or change ONLY the paths in the `images`,
- * `signatureLooks` and `galleryPhotos` blocks below:
+ * the file (keep the same name) or change ONLY the paths in the `images`
+ * and `signatureLooks` blocks below. The portfolio gallery is
+ * AUTO-GENERATED from these folders (see the gallery note at the bottom):
  *   public/images/hero.webp       → hero portrait (loaded eagerly)
  *   public/images/bridal/ …       → bridal looks (carousel + gallery)
  *   public/images/reception/ …    → reception looks
@@ -14,10 +15,9 @@
  *   public/images/hair-skin/ …    → hair & skin (no real photos yet)
  *
  * COMING SOON categories: "Party Look" and "Hair & Skin" have no real
- * photos yet, so their gallery filter tabs stay hidden (see galleryFilters).
- * To enable one later: drop WebP files into its folder above, add entries
- * to galleryPhotos with that category, and add its tab back to
- * galleryFilters.
+ * photos yet, so their gallery filter tabs stay hidden. To enable one
+ * later, drop WebP files (with -480/-800/-1200 variants) into its folder
+ * above - the photos and its tab appear automatically on the next dev/build.
  *
  * BEFORE / AFTER: no real before/after pair exists yet, so the slider is
  * hidden (it is not rendered in src/app/page.tsx). To enable it later:
@@ -247,46 +247,22 @@ export const signatureLooks: Look[] = [
   { src: "/images/bridal/bridal-05.webp", alt: "Bride in a red and gold saree with a white bridal crown and veil", title: "Traditional Crown Bride" },
 ];
 
-/* ── Filterable portfolio gallery ────────────────────────────────────────── */
-export type GalleryCategory =
-  | "all"
-  | "bridal"
-  | "reception"
-  | "party"
-  | "hair-skin"
-  | "mehndi";
-
-/* Only categories with real photos get a tab. "party" and "hair-skin" are
-   Coming Soon - add their tabs back here once real photos are added. */
-export const galleryFilters: { id: GalleryCategory; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "bridal", label: "Bridal" },
-  { id: "reception", label: "Reception" },
-  { id: "mehndi", label: "Mehndi" },
-];
-
-export interface GalleryPhoto {
-  src: string;
-  alt: string;
-  category: Exclude<GalleryCategory, "all">;
-  title: string;
-  tall?: boolean;
-}
-
-export const galleryPhotos: GalleryPhoto[] = [
-  { src: "/images/bridal/bridal-06.webp", alt: "Close up of a bride with eyes closed, gold jewellery and red lipstick", category: "bridal", title: "Bridal Close Up", tall: true },
-  { src: "/images/bridal/bridal-01.webp", alt: "Bride in a red saree with gold jewellery, seated with arms crossed", category: "bridal", title: "Classic Red Bridal", tall: true },
-  { src: "/images/reception/reception-01.webp", alt: "Woman in a blue saree with gold jewellery, seated reception look", category: "reception", title: "Blue Saree Reception" },
-  { src: "/images/mehndi/mehndi-01.webp", alt: "Bride in a blue saree showing detailed mehndi on her hands", category: "mehndi", title: "Mehndi Hands", tall: true },
-  { src: "/images/bridal/bridal-05.webp", alt: "Bride in a red and gold saree with a white bridal crown and veil", category: "bridal", title: "Traditional Crown Bride", tall: true },
-  { src: "/images/reception/reception-02.webp", alt: "Woman in a blue saree with gold jewellery, reception portrait", category: "reception", title: "Reception Portrait" },
-  { src: "/images/bridal/bridal-09.webp", alt: "Bride in a yellow and pink saree with gold jewellery", category: "bridal", title: "Yellow Saree Bride" },
-  { src: "/images/mehndi/mehndi-02.webp", alt: "Bride in a blue saree with mehndi on her hands and arms", category: "mehndi", title: "Bridal Mehndi", tall: true },
-  { src: "/images/bridal/bridal-10.webp", alt: "Bride seated in a red and gold saree with gold jewellery", category: "bridal", title: "Seated Bride" },
-  { src: "/images/reception/reception-03.webp", alt: "Woman in a yellow and pink saree with gold jewellery, reception style look", category: "reception", title: "Reception Look", tall: true },
-  { src: "/images/bridal/bridal-07.webp", alt: "Bride in a red saree standing with the lead beautician", category: "bridal", title: "Bride With Runa Saha" },
-  { src: "/images/bridal/bridal-08.webp", alt: "Bride in a red and gold saree seated with the lead beautician", category: "bridal", title: "Finished Bridal Look", tall: true },
-];
+/* ── Filterable portfolio gallery (AUTO-GENERATED) ─────────────────────────
+ * galleryPhotos and galleryFilters are generated from public/images/ by
+ * scripts/generate-gallery.mjs, which runs automatically before
+ * `npm run dev` and `npm run build` (so also on every Vercel deploy and
+ * CI run). The generated file is committed so fresh clones typecheck.
+ *
+ * TO ADD A PHOTO: drop the WebP (with its -480/-800/-1200 variants) into
+ * public/images/<category>/ - it appears in the gallery automatically.
+ * TO REMOVE A PHOTO: delete the file (even via the GitHub web UI) - the
+ * grid reflows automatically on the next deploy.
+ * TO EDIT alt text / title / tall layout, or to hide a file from the
+ * gallery while keeping it in the folder: edit src/data/gallery.meta.json.
+ * Never edit src/data/gallery.generated.ts by hand.
+ * ─────────────────────────────────────────────────────────────────────────── */
+export { galleryPhotos, galleryFilters } from "./gallery.generated";
+export type { GalleryCategory, GalleryPhoto } from "./gallery.generated";
 
 /* ── Testimonials ────────────────────────────────────────────────────────── */
 export interface Testimonial {

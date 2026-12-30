@@ -70,8 +70,9 @@ components.
 - **Stack:** Next.js 14 (App Router) + TypeScript + Tailwind CSS +
   framer-motion + Swiper + lucide-react. Static-prerendered; deploy on Vercel.
 - **`src/data/sajghorData.ts`** — single source of truth: studio info, contact
-  links, rate chart (`rateChart`), signature looks, gallery photos, testimonials,
+  links, rate chart (`rateChart`), signature looks (`signatureLooks`), testimonials,
   before/after paths, Google Form wiring (`googleForm`), feedback dropdown options.
+  Gallery photos are the exception — auto-generated, re-exported from here (below).
 - **Components** (`src/components/`): `BrandLogo` (SG monogram, see above),
   `Header` (glass sticky + mobile drawer),
   `Hero`, `SignatureCarousel` (Swiper EffectCoverflow), `BeforeAfter` (drag slider),
@@ -82,6 +83,17 @@ components.
   paths in `sajghorData.ts`: `hero`, `before`/`after`, `bridal/`, `reception/`,
   `party/`, `hair-skin/`, `mehndi/`, `certificates/`, plus `og-cover.jpg`
   (1200x630 JPG cropped from `hero.webp` via sharp) for link previews.
+  **Exception — the portfolio gallery auto-generates:** `scripts/generate-gallery.mjs`
+  scans `public/images/{bridal,reception,mehndi,party,hair-skin}/` (base files only,
+  `-480/-800/-1200` variants excluded) and writes `src/data/gallery.generated.ts`
+  (`galleryPhotos` + `galleryFilters`, re-exported from `sajghorData.ts`). It runs
+  via `predev`/`build` in package.json, so adding or deleting a photo file — even
+  via the GitHub web UI — updates the gallery and its filter tabs on the next dev
+  start, CI run, or Vercel deploy. Per-photo alt/title/tall/`hide` metadata lives
+  in `src/data/gallery.meta.json` (files without an entry appear with a
+  filename-derived title; `hide: true` keeps a file out of the gallery, e.g.
+  carousel-only photos). `signatureLooks` (carousel) and `certifications` stay
+  hand-curated arrays in `sajghorData.ts`.
   OG images must be raster (JPG/PNG/WebP), never SVG - WhatsApp/Facebook
   do not render SVG preview cards.
 - **Certificates:** `public/images/certificates/` holds training/certificate
@@ -94,7 +106,8 @@ components.
 - **CI:** `.github/workflows/ci.yml` runs on every push to `main`/`dev` and
   every PR targeting `main`/`dev` (outdated runs auto-cancel via concurrency).
   On `ubuntu-latest` with Node.js 22 + npm cache it runs `npm ci`,
-  `npm run lint`, `npm run typecheck` (`tsc --noEmit`), `npm run build`, then
+  `npm run lint`, `npm run typecheck` (`tsc --noEmit`), `npm run build` (which
+  first regenerates the gallery list), then
   guardrail greps that fail CI if `src/` ever contains Dhaka/Bangladesh/`+880`/`৳`,
   if the WhatsApp number `9475345201` is used with `tel:`, or if the call-only
   number `9641892307` is used with `wa.me`. Lint is pinned for Next 14 —
@@ -120,6 +133,12 @@ components.
 - **Vercel / static Next.js hosting** — the site is fully static (single page),
   so it prerenders at build time, loads fast on mobile data, and deploys to Vercel
   with zero configuration.
+- **Auto-generated gallery** — the gallery list used to be hand-written in
+  `sajghorData.ts`, so deleting a photo file (e.g. via the GitHub web UI) left a
+  broken image slot. Now `scripts/generate-gallery.mjs` rebuilds the list from
+  the folder contents on every dev/build, so deletions reflow the grid
+  automatically. The generated file is committed so fresh clones typecheck
+  before the first script run.
 - **Developer credit:** the footer bottom bar reads "Built by DevSaha Tech"
   linking to `https://devsaha.tech` (`target="_blank" rel="noopener noreferrer"`),
   sourced from the `developer` export in `src/data/sajghorData.ts` — never
