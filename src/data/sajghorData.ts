@@ -49,12 +49,27 @@ export const studio = {
   whatsappMessage: "Hello Saj Ghar, I'd like to enquire about a booking.",
 };
 
+/** Developer credit - shown in the footer bottom bar */
+export const developer = {
+  name: "DevSaha Tech",
+  url: "https://devsaha.tech",
+};
+
 export const trustHighlights = [
   "Premium Care",
   "Hygienic Environment",
   "Professional Service",
   "Enhance Your Beauty",
 ] as const;
+
+/* Responsive variants: every photo in public/images/ also exists at
+   -480 / -800 / -1200 widths (generated with sharp). Use this as an
+   <img srcSet> so phones download the small file, not the full-size
+   original (the original stays the lightbox / full-view source). */
+export const srcSetFor = (src: string) => {
+  const base = src.replace(/\.webp$/, "");
+  return `${base}-480.webp 480w, ${base}-800.webp 800w, ${base}-1200.webp 1200w, ${src} 1600w`;
+};
 
 /* ── Training & Certifications ─────────────────────────────────────────────
  * Photos live in public/images/certificates/. Rendered as the

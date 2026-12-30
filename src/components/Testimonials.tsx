@@ -14,7 +14,7 @@ export default function Testimonials() {
       <div className="mx-auto max-w-6xl px-5">
         <Reveal>
           <div className="border-b-2 border-espresso pb-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-gold">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-goldText">
               Client Words
             </p>
             <h2 className="mt-2 font-serif text-4xl font-semibold text-espresso sm:text-5xl">
@@ -41,7 +41,7 @@ export default function Testimonials() {
           {testimonials.map((t) => (
             <SwiperSlide key={t.name} className="!h-auto">
               <figure className="flex h-full flex-col border-t-2 border-gold/60 px-1 py-6 sm:mx-3 sm:border sm:border-gold/30 sm:p-7">
-                <div className="flex gap-1 text-gold" aria-label={`${t.rating} out of 5 stars`}>
+                <div className="flex gap-1 text-gold" role="img" aria-label={`${t.rating} out of 5 stars`}>
                   {Array.from({ length: t.rating }).map((_, i) => (
                     <Star key={i} className="h-[15px] w-[15px] fill-current" aria-hidden="true" />
                   ))}

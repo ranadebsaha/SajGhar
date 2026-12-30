@@ -1,9 +1,28 @@
 import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const TITLE = "Saj Ghar - Ladies Beauty Parlour & Salon | Khajurdihi, Katwa, West Bengal";
 const DESCRIPTION =
   "Saj Ghar - Ladies Beauty Parlour & Salon in Khajurdihi, Katwa, West Bengal. Bridal makeup by Runa Saha, hair, facials, waxing, manicure & pedicure. Look Beautiful, Feel Confident.";
+
+/* Self-hosted via next/font - no Google Fonts request chain, fonts are
+   preloaded from our own origin with metric-matched fallbacks, which
+   removes the font render delay and font-swap layout shift. */
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sajghar.vercel.app"),
@@ -40,6 +59,9 @@ export const metadata: Metadata = {
     images: ["/images/og-cover.jpg"],
   },
   alternates: { canonical: "https://sajghar.vercel.app" },
+  verification: {
+    google: "QvGserdm5VmD9qbaFJYDPoV_XCfYJSv_0PGchCSSmqI",
+  },
 };
 
 export const viewport: Viewport = {
@@ -52,20 +74,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        {/* Cormorant Garamond (editorial serif) + Plus Jakarta Sans */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   );

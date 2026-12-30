@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import {
   certifications,
+  srcSetFor,
   studio,
   trustHighlights,
   type Certification,
@@ -36,7 +37,7 @@ export default function About() {
     <section id="about" className="border-y border-gold/25 bg-champagne/60 py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-2 lg:gap-16">
         <Reveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-gold">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-goldText">
             The Parlour
           </p>
           <h2 className="mt-3 font-serif text-4xl font-semibold leading-tight text-espresso sm:text-5xl">
@@ -77,7 +78,7 @@ export default function About() {
                 key={t}
                 className="flex items-baseline gap-4 border-b border-gold/25 py-5 last:border-b-0"
               >
-                <span className="font-serif text-lg italic text-gold">
+                <span className="font-serif text-lg italic text-goldText">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="font-serif text-[24px] font-medium text-espresso">{t}</span>
@@ -92,7 +93,7 @@ export default function About() {
         <div className="mx-auto mt-16 max-w-6xl px-5 sm:mt-20">
           <Reveal>
             <div className="border-b-2 border-espresso pb-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-gold">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-goldText">
                 Credentials
               </p>
               <h3 className="mt-2 font-serif text-3xl font-semibold text-espresso sm:text-4xl">
@@ -124,6 +125,8 @@ export default function About() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={cert.src}
+                    srcSet={srcSetFor(cert.src)}
+                    sizes={single ? "(min-width: 640px) 576px, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
                     alt={cert.alt}
                     loading="lazy"
                     className={`w-full object-cover ${single ? "aspect-[4/3]" : "aspect-[3/4]"}`}

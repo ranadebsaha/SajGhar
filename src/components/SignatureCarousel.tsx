@@ -5,7 +5,7 @@ import { EffectCoverflow, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
-import { signatureLooks } from "@/data/sajghorData";
+import { signatureLooks, srcSetFor } from "@/data/sajghorData";
 import Reveal from "./Reveal";
 
 export default function SignatureCarousel() {
@@ -15,7 +15,7 @@ export default function SignatureCarousel() {
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-espresso pb-5">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-gold">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-goldText">
                 Signature Looks
               </p>
               <h2 className="mt-2 font-serif text-4xl font-semibold text-espresso sm:text-5xl">
@@ -52,6 +52,8 @@ export default function SignatureCarousel() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={look.src}
+                    srcSet={srcSetFor(look.src)}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 45vw, 77vw"
                     alt={look.alt}
                     loading="lazy"
                     className="aspect-[3/4] w-full object-cover"

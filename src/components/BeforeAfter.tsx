@@ -22,7 +22,7 @@ export default function BeforeAfter() {
       <div className="mx-auto max-w-6xl px-5">
         <Reveal>
           <div className="border-b-2 border-espresso pb-5 text-center sm:text-left">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-gold">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-goldText">
               Transformations
             </p>
             <h2 className="mt-2 font-serif text-4xl font-semibold text-espresso sm:text-5xl">

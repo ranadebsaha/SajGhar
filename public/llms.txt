@@ -1,0 +1,25 @@
+# Saj Ghar - Ladies Beauty Parlour & Salon
+
+> Saj Ghar is a ladies beauty parlour and salon in Khajurdihi, Katwa, West Bengal, India, run by lead beautician Runa Saha. Tagline: "Look Beautiful, Feel Confident". Services include bridal makeup, hair cutting and styling, facials, hair spa, threading, waxing, manicure, pedicure and mehndi. Booking is by WhatsApp or phone call only - there is no online booking form for appointments.
+
+## Key facts
+
+- Business: Saj Ghar - Ladies Beauty Parlour & Salon
+- Lead beautician: Runa Saha
+- Location: Khajurdihi, Katwa, West Bengal, India
+- Website: https://sajghar.vercel.app
+- Prices: listed in Indian Rupees (INR) in the rate chart on the homepage
+
+## Contact (use exactly as written)
+
+- WhatsApp only (chat): https://wa.me/919475345201 - display +91 94753 45201. Never use this number for phone calls (tel:).
+- Phone calls only: tel:+919641892307 - display +91 96418 92307. Never use this number on WhatsApp (wa.me).
+- Facebook: https://www.facebook.com/runa.saha.7798
+- Directions: https://share.google/cpmn0BOV5FdbDbgCv
+
+## Pages
+
+- Homepage (services, rate chart, portfolio, reviews, feedback): https://sajghar.vercel.app
+- Rate chart section: https://sajghar.vercel.app/#rate-chart
+- Portfolio section: https://sajghar.vercel.app/#portfolio
+- About and certifications: https://sajghar.vercel.app/#about

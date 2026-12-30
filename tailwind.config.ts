@@ -13,6 +13,9 @@ const config: Config = {
         burgundyDeep: "#3D0F18",
         roseGold: "#B8925A",
         gold: "#B8925A",
+        // Darker antique gold for small text - #B8925A on ivory is only
+        // ~2.9:1, this keeps the same hue at 5.9:1 (WCAG AA for body text)
+        goldText: "#7A5A24",
         espresso: "#1F1917",
         ink: "#1F1917",
         taupe: "#6F6259",

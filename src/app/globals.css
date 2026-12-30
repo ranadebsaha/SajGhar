@@ -3,8 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
-  --font-jakarta: 'Plus Jakarta Sans', system-ui, sans-serif;
+  /* --font-cormorant / --font-jakarta come from next/font in layout.tsx */
   --alabaster: #fbf8f3;
   --champagne: #f3ecdf;
   --sindoor: #5a1824;

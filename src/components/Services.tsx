@@ -47,7 +47,7 @@ export default function Services() {
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-espresso pb-5">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-gold">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-goldText">
                 Services &amp; Prices
               </p>
               <h2 className="mt-2 font-serif text-4xl font-semibold text-espresso sm:text-5xl">

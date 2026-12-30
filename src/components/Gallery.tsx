@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import {
   galleryFilters,
   galleryPhotos,
+  srcSetFor,
   whatsappFor,
   type GalleryCategory,
 } from "@/data/sajghorData";
@@ -55,7 +56,7 @@ export default function Gallery() {
       <div className="mx-auto max-w-6xl px-5">
         <Reveal>
           <div className="border-b-2 border-espresso pb-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-gold">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-goldText">
               Portfolio
             </p>
             <h2 className="mt-2 font-serif text-4xl font-semibold text-espresso sm:text-5xl">
@@ -111,6 +112,8 @@ export default function Gallery() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={photo.src}
+                  srcSet={srcSetFor(photo.src)}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                   alt={photo.alt}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"

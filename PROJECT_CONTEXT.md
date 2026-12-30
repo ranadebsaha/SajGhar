@@ -40,17 +40,28 @@ components.
   - Mapped to Tailwind: `ivory`, `champagne`, `burgundy`, `burgundyDeep`, `gold`, `espresso`, `taupe`
 - **Fonts:** `Cormorant Garamond` (serif headings) + `Plus Jakarta Sans` (body).
   **100% English UI — no Bengali script anywhere; do not re-add the
-  `Noto Serif Bengali` font.** Loaded via Google Fonts `<link>` in `layout.tsx`;
-  CSS variables defined in `:root` of `globals.css` (never an inline `<style>`
-  tag — that caused a React hydration error).
+  `Noto Serif Bengali` font.** Self-hosted via `next/font/google` in
+  `layout.tsx` (variables `--font-cormorant` / `--font-jakarta` on `<html>`);
+  never an inline `<style>` tag — that caused a React hydration error.
+  Small gold text on light backgrounds must use the `goldText` token
+  (`#7A5A24`, WCAG AA) — plain `gold` (`#B8925A`) fails contrast there.
+- **Images:** every `public/images/**/*.webp` also has `-480` / `-800` /
+  `-1200` responsive variants; grid/carousel/certificate `<img>`s must use
+  `srcSetFor()` from `sajghorData.ts` (originals stay for lightbox/modal).
+  Regenerate variants with sharp after adding or replacing any photo.
+- **SEO / agents:** `src/app/robots.ts` + `src/app/sitemap.ts` generate
+  `/robots.txt` and `/sitemap.xml`; `public/llms.txt` describes the business
+  for AI agents. Security headers (CSP, COOP, X-Frame-Options) live in
+  `next.config.mjs`.
 - **Logo:** `src/components/BrandLogo.tsx` — reusable inline SVG monogram:
   antique-gold (`#B8925A`) hairline arch enclosing serif `SG` initials
   (`variant="light"` = sindoor initials for light backgrounds,
   `variant="dark"` = alabaster/gold for dark backgrounds), paired with the
   `SAJ GHAR` wordmark and `LADIES PARLOUR & SALON` subtitle. Used in the
   sticky Header (light) and Footer (dark). Favicon is `src/app/icon.svg` —
-  the same gold SG monogram on a `#5A1824` background (Next.js serves it
-  automatically as the browser tab icon).
+  a 1:1 square (`viewBox="0 0 64 64"`) transparent icon with a centered
+  `#5A1824` circle badge, thin `#B8925A` ring and serif `SG` initials
+  (Next.js serves it automatically as the browser tab icon).
 - **Motion:** GPU-only (`transform`/`opacity`), `prefers-reduced-motion` respected,
   lazy-loaded images except hero.
 
@@ -109,6 +120,10 @@ components.
 - **Vercel / static Next.js hosting** — the site is fully static (single page),
   so it prerenders at build time, loads fast on mobile data, and deploys to Vercel
   with zero configuration.
+- **Developer credit:** the footer bottom bar reads "Built by DevSaha Tech"
+  linking to `https://devsaha.tech` (`target="_blank" rel="noopener noreferrer"`),
+  sourced from the `developer` export in `src/data/sajghorData.ts` — never
+  hardcode the credit in components.
 - **Production URL:** `https://sajghar.vercel.app` — set as `metadataBase`,
   `openGraph.url` and `alternates.canonical` in `src/app/layout.tsx`. If the
   domain ever changes, update all three plus the OG image path
