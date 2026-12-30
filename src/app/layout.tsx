@@ -6,7 +6,7 @@ const DESCRIPTION =
   "Saj Ghar - Ladies Beauty Parlour & Salon in Khajurdihi, Katwa, West Bengal. Bridal makeup by Runa Saha, hair, facials, waxing, manicure & pedicure. Look Beautiful, Feel Confident.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sajghar.example.com"),
+  metadataBase: new URL("https://sajghar.vercel.app"),
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
-    url: "https://sajghar.example.com",
+    url: "https://sajghar.vercel.app",
     siteName: "Saj Ghar",
     images: [
       {
-        url: "/images/og-cover.svg",
+        url: "/images/og-cover.jpg",
         width: 1200,
         height: 630,
         alt: "Saj Ghar - Ladies Beauty Parlour & Salon, Khajurdihi, Katwa",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/images/og-cover.svg"],
+    images: ["/images/og-cover.jpg"],
   },
-  alternates: { canonical: "https://sajghar.example.com" },
+  alternates: { canonical: "https://sajghar.vercel.app" },
 };
 
 export const viewport: Viewport = {

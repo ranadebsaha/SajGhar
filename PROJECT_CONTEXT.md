@@ -69,7 +69,10 @@ components.
   `WhatsAppFloat` (floating WhatsApp button), `Reveal`, `WhatsAppIcon`.
 - **Photos:** drop real WebP/JPG files into `public/images/` and update only the
   paths in `sajghorData.ts`: `hero`, `before`/`after`, `bridal/`, `reception/`,
-  `party/`, `hair-skin/`, `mehndi/`, `certificates/`, plus `og-cover` for link previews.
+  `party/`, `hair-skin/`, `mehndi/`, `certificates/`, plus `og-cover.jpg`
+  (1200x630 JPG cropped from `hero.webp` via sharp) for link previews.
+  OG images must be raster (JPG/PNG/WebP), never SVG - WhatsApp/Facebook
+  do not render SVG preview cards.
 - **Certificates:** `public/images/certificates/` holds training/certificate
   photos (`training-01.webp` today). They render in the "Training &
   Certifications" sub-section of `About.tsx`, driven by the `certifications`
@@ -83,7 +86,10 @@ components.
   `npm run lint`, `npm run typecheck` (`tsc --noEmit`), `npm run build`, then
   guardrail greps that fail CI if `src/` ever contains Dhaka/Bangladesh/`+880`/`৳`,
   if the WhatsApp number `9475345201` is used with `tel:`, or if the call-only
-  number `9641892307` is used with `wa.me`.
+  number `9641892307` is used with `wa.me`. Lint is pinned for Next 14 —
+  `eslint@^8.57.1` + `eslint-config-next@^14.2.x` in devDependencies with
+  `.eslintrc.json` (`next/core-web-vitals`) — so `next lint` never prompts
+  or auto-installs (the unpinned latest config requires ESLint 9+).
 - **Feedback form → Google Sheet (zero backend):** the form in
   `EnquiryForm.tsx` POSTs `FormData` with `mode: "no-cors"` to
   `googleForm.actionUrl`, mapping fields to `entry.*` IDs in
@@ -103,3 +109,7 @@ components.
 - **Vercel / static Next.js hosting** — the site is fully static (single page),
   so it prerenders at build time, loads fast on mobile data, and deploys to Vercel
   with zero configuration.
+- **Production URL:** `https://sajghar.vercel.app` — set as `metadataBase`,
+  `openGraph.url` and `alternates.canonical` in `src/app/layout.tsx`. If the
+  domain ever changes, update all three plus the OG image path
+  (`/images/og-cover.jpg`) in the same file.
