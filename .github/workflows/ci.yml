@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint, typecheck, build and guardrails
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+
+      # Guardrails - see PROJECT_CONTEXT.md "Strict Contact Number Rules".
+      # Fail if any stray location/currency regression creeps into src/.
+      - name: Guardrail - no Dhaka / Bangladesh / +880 / taka sign in src/
+        run: |
+          if grep -rInE 'Dhaka|Bangladesh|\+880|৳' src/; then
+            echo "::error::Forbidden Dhaka/Bangladesh/+880/taka reference found in src/"
+            exit 1
+          fi
+          echo "OK: no Dhaka/Bangladesh/+880/taka references in src/"
+
+      # WhatsApp number (9475345201) must never be a tel: link, and the
+      # call-only number (9641892307) must never be a wa.me link.
+      - name: Guardrail - contact numbers keep their link types
+        run: |
+          if grep -rInE 'tel:\+?91?[ -]?9475345201|tel:9475345201' src/; then
+            echo "::error::WhatsApp number 9475345201 must never be used with tel:"
+            exit 1
+          fi
+          if grep -rInE 'wa\.me/\+?91?[ -]?9641892307|wa\.me/9641892307' src/; then
+            echo "::error::Call-only number 9641892307 must never be used with wa.me"
+            exit 1
+          fi
+          echo "OK: contact numbers use the correct link types"

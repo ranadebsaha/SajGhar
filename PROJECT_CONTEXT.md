@@ -1,0 +1,105 @@
+# SAJ GHAR — Project Context
+
+Read this file first. It contains everything needed to work on this project
+without asking redundant questions.
+
+## Brand & Location
+
+- **Brand:** SAJ GHAR — Ladies Beauty Parlour & Salon (**100% English UI — no Bengali script anywhere** in the UI, metadata, or data file)
+- **Beautician:** Runa Saha
+- **Location:** Khajurdihi, Katwa, West Bengal, India
+- **Tagline:** "Look Beautiful, Feel Confident"
+- Prices are in **₹ (INR)**. There are **no Dhaka/Bangladesh/৳ references anywhere**.
+
+## Strict Contact Number Rules
+
+| Purpose | Number | Link format | Rule |
+|---|---|---|---|
+| WhatsApp ONLY | `+91 9475345201` | `https://wa.me/919475345201` | **never** use `tel:` for this number |
+| Call ONLY | `+91 9641892307` | `tel:+919641892307` | **never** use `wa.me` for this number |
+| Facebook | — | `https://www.facebook.com/runa.saha.7798` | — |
+| Google Maps | — | `https://share.google/cpmn0BOV5FdbDbgCv` | directions button in footer |
+
+All values live in `src/data/sajghorData.ts` (`studio.whatsappNumber`,
+`studio.callNumber`, `whatsappFor()`, `telLink`). Never hardcode numbers in
+components.
+
+## Design System & Theme Rules
+
+- **Mobile-first, strictly:** design for `360px–430px` screens first, then
+  scale up. Min `44px` tap targets, no horizontal overflow, thumb-friendly.
+- **Aesthetic:** "Sabyasachi / Kolkata Bridal Editorial" — boutique menu
+  typography, generous whitespace, crisp **1px hairline dividers**, dotted
+  price leaders (`menu-leader`). **No fluffy rounded icon cards.**
+- **Colors (exact hex):**
+  - Alabaster `#FBF8F3` (background)
+  - Champagne `#F3ECDF`
+  - Sindoor / oxblood `#5A1824` (primary, deep variant `#3D0F18`)
+  - Antique gold `#B8925A`
+  - Espresso ink `#1F1917`
+  - Mapped to Tailwind: `ivory`, `champagne`, `burgundy`, `burgundyDeep`, `gold`, `espresso`, `taupe`
+- **Fonts:** `Cormorant Garamond` (serif headings) + `Plus Jakarta Sans` (body).
+  **100% English UI — no Bengali script anywhere; do not re-add the
+  `Noto Serif Bengali` font.** Loaded via Google Fonts `<link>` in `layout.tsx`;
+  CSS variables defined in `:root` of `globals.css` (never an inline `<style>`
+  tag — that caused a React hydration error).
+- **Logo:** `src/components/BrandLogo.tsx` — reusable inline SVG monogram:
+  antique-gold (`#B8925A`) hairline arch enclosing serif `SG` initials
+  (`variant="light"` = sindoor initials for light backgrounds,
+  `variant="dark"` = alabaster/gold for dark backgrounds), paired with the
+  `SAJ GHAR` wordmark and `LADIES PARLOUR & SALON` subtitle. Used in the
+  sticky Header (light) and Footer (dark). Favicon is `src/app/icon.svg` —
+  the same gold SG monogram on a `#5A1824` background (Next.js serves it
+  automatically as the browser tab icon).
+- **Motion:** GPU-only (`transform`/`opacity`), `prefers-reduced-motion` respected,
+  lazy-loaded images except hero.
+
+## Architecture & Key Files
+
+- **Stack:** Next.js 14 (App Router) + TypeScript + Tailwind CSS +
+  framer-motion + Swiper + lucide-react. Static-prerendered; deploy on Vercel.
+- **`src/data/sajghorData.ts`** — single source of truth: studio info, contact
+  links, rate chart (`rateChart`), signature looks, gallery photos, testimonials,
+  before/after paths, Google Form wiring (`googleForm`), feedback dropdown options.
+- **Components** (`src/components/`): `BrandLogo` (SG monogram, see above),
+  `Header` (glass sticky + mobile drawer),
+  `Hero`, `SignatureCarousel` (Swiper EffectCoverflow), `BeforeAfter` (drag slider),
+  `Gallery` (filter pills + fullscreen lightbox), `Services` (rate chart menu),
+  `Testimonials`, `EnquiryForm` (feedback form), `StudioInfo` (footer),
+  `WhatsAppFloat` (floating WhatsApp button), `Reveal`, `WhatsAppIcon`.
+- **Photos:** drop real WebP/JPG files into `public/images/` and update only the
+  paths in `sajghorData.ts`: `hero`, `before`/`after`, `bridal/`, `reception/`,
+  `party/`, `hair-skin/`, `mehndi/`, `certificates/`, plus `og-cover` for link previews.
+- **Certificates:** `public/images/certificates/` holds training/certificate
+  photos (`training-01.webp` today). They render in the "Training &
+  Certifications" sub-section of `About.tsx`, driven by the `certifications`
+  array in `sajghorData.ts` — drop future photos in as `cert-01.webp` …
+  `cert-04.webp` and add entries there; the layout scales from a single
+  featured frame to a 2-column (mobile) / 4-column (desktop) grid, and each
+  photo opens in a full-screen preview modal. Certificates never go in the Hero.
+- **CI:** `.github/workflows/ci.yml` runs on every push to `main`/`dev` and
+  every PR targeting `main`/`dev` (outdated runs auto-cancel via concurrency).
+  On `ubuntu-latest` with Node.js 22 + npm cache it runs `npm ci`,
+  `npm run lint`, `npm run typecheck` (`tsc --noEmit`), `npm run build`, then
+  guardrail greps that fail CI if `src/` ever contains Dhaka/Bangladesh/`+880`/`৳`,
+  if the WhatsApp number `9475345201` is used with `tel:`, or if the call-only
+  number `9641892307` is used with `wa.me`.
+- **Feedback form → Google Sheet (zero backend):** the form in
+  `EnquiryForm.tsx` POSTs `FormData` with `mode: "no-cors"` to
+  `googleForm.actionUrl`, mapping fields to `entry.*` IDs in
+  `googleForm.fields` (`name`, `contact`, `service`, `rating`, `feedback`).
+  Setup: create the Google Form with those 5 questions → link responses to a
+  Sheet → "Get pre-filled link" → copy each `entry.XXXXX` id → paste into
+  `sajghorData.ts`. Every submission lands in the Sheet automatically.
+
+## Decisions Log
+
+- **No AI chatbot / chat widget** — only a refined floating official WhatsApp
+  icon button (`fixed bottom-5 right-5`) opening a `wa.me` deep link with a
+  pre-filled message. Booking happens on WhatsApp, not on-site.
+- **No Three.js/WebGL** — the "2.5D luxury" feel comes from lightweight Framer
+  Motion reveals + Swiper Coverflow + CSS perspective tilt, keeping the bundle
+  small and mobile-data friendly.
+- **Vercel / static Next.js hosting** — the site is fully static (single page),
+  so it prerenders at build time, loads fast on mobile data, and deploys to Vercel
+  with zero configuration.
