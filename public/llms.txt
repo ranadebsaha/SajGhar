@@ -14,6 +14,7 @@
 
 - WhatsApp only (chat): https://wa.me/919475345201 - display +91 94753 45201. Never use this number for phone calls (tel:).
 - Phone calls only: tel:+919641892307 - display +91 96418 92307. Never use this number on WhatsApp (wa.me).
+- Email: runasahasajghar@gmail.com
 - Facebook: https://www.facebook.com/runa.saha.7798
 - Directions: https://share.google/cpmn0BOV5FdbDbgCv
 
@@ -23,3 +24,4 @@
 - Rate chart section: https://sajghar.vercel.app/#rate-chart
 - Portfolio section: https://sajghar.vercel.app/#portfolio
 - About and certifications: https://sajghar.vercel.app/#about
+- FAQ section: https://sajghar.vercel.app/#faq

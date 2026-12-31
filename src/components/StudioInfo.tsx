@@ -1,4 +1,4 @@
-import { Clock, Facebook, MapPin, Navigation, Phone } from "lucide-react";
+import { Clock, Facebook, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { developer, studio, telLink, whatsappLink } from "@/data/sajghorData";
 import WhatsAppIcon from "./WhatsAppIcon";
 import BrandLogo from "./BrandLogo";
@@ -12,6 +12,7 @@ const quickLinks = [
   { label: "Rate Chart", href: "#rate-chart" },
   { label: "About", href: "#about" },
   { label: "Reviews", href: "#reviews" },
+  { label: "FAQ", href: "#faq" },
   { label: "Feedback", href: "#feedback" },
 ];
 
@@ -83,6 +84,10 @@ export default function StudioInfo() {
               <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className={linkCls}>
                 <WhatsAppIcon className="h-[18px] w-[18px] shrink-0 text-[#25D366]" />
                 WhatsApp {studio.whatsappDisplay}
+              </a>
+              <a href={`mailto:${studio.email}`} className={linkCls}>
+                <Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                {studio.email}
               </a>
               <a href={studio.facebook} target="_blank" rel="noopener noreferrer" className={linkCls}>
                 <Facebook className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />

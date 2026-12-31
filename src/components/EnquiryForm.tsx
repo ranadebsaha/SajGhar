@@ -27,7 +27,7 @@ export default function EnquiryForm() {
     // Map friendly field names → Google Form entry.* IDs (see sajghorData.ts)
     const payload = new FormData();
     payload.append(googleForm.fields.name, String(data.get("name") ?? ""));
-    payload.append(googleForm.fields.contact, String(data.get("contact") ?? ""));
+    payload.append(googleForm.fields.phone, String(data.get("phone") ?? ""));
     payload.append(googleForm.fields.service, String(data.get("service") ?? ""));
     payload.append(googleForm.fields.rating, String(rating));
     payload.append(googleForm.fields.feedback, String(data.get("feedback") ?? ""));
@@ -68,7 +68,7 @@ export default function EnquiryForm() {
         </Reveal>
 
         <Reveal delay={0.1} className="mt-9">
-          <div className="border border-gold/40 bg-ivory p-6 sm:p-8">
+          <div className="border border-gold/40 bg-ivory p-5 sm:p-8">
             <AnimatePresence mode="wait">
               {status === "success" ? (
                 <motion.div
@@ -113,7 +113,7 @@ export default function EnquiryForm() {
                       Phone / Email{" "}
                       <span className="font-normal normal-case tracking-normal text-taupe">(optional)</span>
                     </label>
-                    <input id="f-contact" name="contact" placeholder="So we can reach you, if needed" className={inputCls} />
+                    <input id="f-contact" name="phone" placeholder="So we can reach you, if needed" className={inputCls} />
                   </div>
                   <div>
                     <label htmlFor="f-service" className={labelCls}>
@@ -134,7 +134,7 @@ export default function EnquiryForm() {
                     <span id="f-rating-label" className={labelCls}>
                       Rating
                     </span>
-                    <div role="radiogroup" aria-labelledby="f-rating-label" className="flex items-center gap-1">
+                    <div role="radiogroup" aria-labelledby="f-rating-label" className="flex items-center gap-1 sm:gap-2">
                       {[1, 2, 3, 4, 5].map((n) => (
                         <button
                           key={n}
@@ -143,15 +143,17 @@ export default function EnquiryForm() {
                           aria-checked={rating === n}
                           aria-label={`${n} star${n > 1 ? "s" : ""}`}
                           onClick={() => setRating(n)}
-                          className="flex h-11 w-11 items-center justify-center text-gold transition-transform hover:scale-110 active:scale-95"
+                          className="flex h-11 min-w-0 flex-1 items-center justify-center text-gold transition-transform hover:scale-110 active:scale-95 sm:w-11 sm:flex-none"
                         >
                           <Star
-                            className={`h-7 w-7 ${n <= rating ? "fill-current" : ""}`}
+                            className={`h-6 w-6 sm:h-7 sm:w-7 ${n <= rating ? "fill-current" : ""}`}
                             aria-hidden="true"
                           />
                         </button>
                       ))}
-                      <span className="ml-2 text-sm text-taupe">{rating} / 5</span>
+                      <span className="ml-1 shrink-0 whitespace-nowrap tabular-nums text-sm text-taupe sm:ml-2">
+                        {rating} / 5
+                      </span>
                     </div>
                   </div>
                   <div>

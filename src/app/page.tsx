@@ -7,13 +7,29 @@ import Gallery from "@/components/Gallery";
 import Services from "@/components/Services";
 import About from "@/components/About";
 import Testimonials from "@/components/Testimonials";
+import Faq from "@/components/Faq";
 import EnquiryForm from "@/components/EnquiryForm";
 import StudioInfo from "@/components/StudioInfo";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import { faqs } from "@/data/sajghorData";
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
+};
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-ivory">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <Header />
       <Hero />
       <SignatureCarousel />
@@ -21,6 +37,7 @@ export default function Home() {
       <Services />
       <About />
       <Testimonials />
+      <Faq />
       <EnquiryForm />
       <StudioInfo />
       <WhatsAppFloat />

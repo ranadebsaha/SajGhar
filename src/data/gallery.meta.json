@@ -43,6 +43,11 @@
     "alt": "Bride in a yellow and pink saree with gold jewellery",
     "title": "Yellow Saree Bride"
   },
+  "/images/bridal/bridal-10.webp": {
+    "alt": "Bride in a maroon and gold saree with maang tikka, nath and mehandi hands",
+    "title": "Maroon Saree Bridal",
+    "tall": true
+  },
   "/images/reception/reception-01.webp": {
     "alt": "Woman in a blue saree with gold jewellery, seated reception look",
     "title": "Blue Saree Reception"
@@ -64,6 +69,51 @@
   "/images/mehndi/mehndi-02.webp": {
     "alt": "Bride in a blue saree with mehndi on her hands and arms",
     "title": "Bridal Mehndi",
+    "tall": true
+  },
+  "/images/hair-skin/hair-01.webp": {
+    "alt": "Back view of long straight dark hair after a smoothing session",
+    "title": "Long Straight Hair",
+    "tall": true
+  },
+  "/images/hair-skin/hair-02.webp": {
+    "alt": "Back view of long hair with soft natural waves",
+    "title": "Soft Natural Waves",
+    "tall": true
+  },
+  "/images/hair-skin/hair-03.webp": {
+    "alt": "Stylist lifting sections of long wavy hair at the crown",
+    "title": "Crown Styling",
+    "tall": true
+  },
+  "/images/hair-skin/hair-04.webp": {
+    "alt": "Client seated while her hair is being styled at the salon",
+    "title": "Styling Session",
+    "tall": true
+  },
+  "/images/hair-skin/hair-05.webp": {
+    "alt": "Back view of long hair with full volume and bounce",
+    "title": "Volume and Bounce",
+    "tall": true
+  },
+  "/images/hair-skin/hair-06.webp": {
+    "alt": "Side profile of a classic chin-length bob haircut",
+    "title": "Classic Bob Cut",
+    "tall": true
+  },
+  "/images/hair-skin/hair-07.webp": {
+    "alt": "Back view of long layered hair with soft waves",
+    "title": "Long Layered Waves",
+    "tall": true
+  },
+  "/images/hair-skin/hair-08.webp": {
+    "alt": "Back view of long sleek straight hair with a shiny finish",
+    "title": "Sleek Straight Finish",
+    "tall": true
+  },
+  "/images/hair-skin/hair-09.webp": {
+    "alt": "Back view of shoulder-length hair with curled ends",
+    "title": "Shoulder-Length Curls",
     "tall": true
   }
 }

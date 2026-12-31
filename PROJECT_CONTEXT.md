@@ -17,12 +17,13 @@ without asking redundant questions.
 |---|---|---|---|
 | WhatsApp ONLY | `+91 9475345201` | `https://wa.me/919475345201` | **never** use `tel:` for this number |
 | Call ONLY | `+91 9641892307` | `tel:+919641892307` | **never** use `wa.me` for this number |
+| Email | `runasahasajghar@gmail.com` | `mailto:runasahasajghar@gmail.com` | footer Connect section |
 | Facebook | — | `https://www.facebook.com/runa.saha.7798` | — |
 | Google Maps | — | `https://share.google/cpmn0BOV5FdbDbgCv` | directions button in footer |
 
 All values live in `src/data/sajghorData.ts` (`studio.whatsappNumber`,
-`studio.callNumber`, `whatsappFor()`, `telLink`). Never hardcode numbers in
-components.
+`studio.callNumber`, `studio.email`, `whatsappFor()`, `telLink`). Never hardcode
+numbers in components.
 
 ## Design System & Theme Rules
 
@@ -71,14 +72,17 @@ components.
   framer-motion + Swiper + lucide-react. Static-prerendered; deploy on Vercel.
 - **`src/data/sajghorData.ts`** — single source of truth: studio info, contact
   links, rate chart (`rateChart`), signature looks (`signatureLooks`), testimonials,
-  before/after paths, Google Form wiring (`googleForm`), feedback dropdown options.
-  Gallery photos are the exception — auto-generated, re-exported from here (below).
+  FAQ (`faqs`), before/after paths, Google Form wiring (`googleForm`), feedback
+  dropdown options. Gallery photos are the exception — auto-generated, re-exported
+  from here (below).
 - **Components** (`src/components/`): `BrandLogo` (SG monogram, see above),
-  `Header` (glass sticky + mobile drawer),
+  `Header` (glass sticky + mobile drawer, scroll-spy active nav, Escape to close),
   `Hero`, `SignatureCarousel` (Swiper EffectCoverflow), `BeforeAfter` (drag slider),
-  `Gallery` (filter pills + fullscreen lightbox), `Services` (rate chart menu),
-  `Testimonials`, `EnquiryForm` (feedback form), `StudioInfo` (footer),
-  `WhatsAppFloat` (floating WhatsApp button), `Reveal`, `WhatsAppIcon`.
+  `Gallery` (wrapped filter pills + fullscreen lightbox), `Services` (rate chart
+  menu, wrapped category tabs on mobile, sans/tabular price figures),
+  `About`, `Testimonials`, `Faq` (editorial hairline accordion, drives the
+  FAQPage JSON-LD in `page.tsx`), `EnquiryForm` (feedback form), `StudioInfo`
+  (footer), `WhatsAppFloat` (floating WhatsApp button), `Reveal`, `WhatsAppIcon`.
 - **Photos:** drop real WebP/JPG files into `public/images/` and update only the
   paths in `sajghorData.ts`: `hero`, `before`/`after`, `bridal/`, `reception/`,
   `party/`, `hair-skin/`, `mehndi/`, `certificates/`, plus `og-cover.jpg`
@@ -117,10 +121,14 @@ components.
 - **Feedback form → Google Sheet (zero backend):** the form in
   `EnquiryForm.tsx` POSTs `FormData` with `mode: "no-cors"` to
   `googleForm.actionUrl`, mapping fields to `entry.*` IDs in
-  `googleForm.fields` (`name`, `contact`, `service`, `rating`, `feedback`).
-  Setup: create the Google Form with those 5 questions → link responses to a
-  Sheet → "Get pre-filled link" → copy each `entry.XXXXX` id → paste into
-  `sajghorData.ts`. Every submission lands in the Sheet automatically.
+  `googleForm.fields` (`name`, `phone`, `service`, `rating`, `feedback`).
+  The live Google Form is already wired (real action URL + entry IDs in
+  `sajghorData.ts`); every submission lands in the linked Sheet automatically.
+  To re-point at a different form, replace `actionUrl`/`viewUrl` and copy each
+  question's `entry.XXXXX` id from the form's "Get pre-filled link".
+- **FAQ:** the `faqs` array in `sajghorData.ts` feeds both the `Faq.tsx`
+  accordion (rendered between `Testimonials` and `EnquiryForm`) and the
+  `FAQPage` JSON-LD script in `src/app/page.tsx` - edit the array only.
 
 ## Decisions Log
 

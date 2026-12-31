@@ -27,7 +27,7 @@ function MenuRows({ category }: { category: RateCategory }) {
               )}
             </span>
             <span aria-hidden="true" className="menu-leader" />
-            <span className="whitespace-nowrap font-serif text-[19px] font-semibold tabular-nums text-burgundy">
+            <span className="shrink-0 whitespace-nowrap text-right font-sans text-[16px] font-semibold tabular-nums lining-nums tracking-tight text-burgundy">
               {item.price}
             </span>
           </li>
@@ -61,27 +61,29 @@ export default function Services() {
           </div>
         </Reveal>
 
-        {/* Category tabs - mobile only */}
+        {/* Category tabs - wrapped so every category is visible on mobile */}
         <div
           role="tablist"
           aria-label="Rate chart categories"
-          className="no-scrollbar -mx-5 mt-6 flex gap-6 overflow-x-auto border-b border-gold/30 px-5 lg:hidden"
+          className="mt-6 border-b border-gold/30 pb-2 lg:hidden"
         >
-          {rateChart.map((c) => (
-            <button
-              key={c.id}
-              role="tab"
-              aria-selected={active === c.id}
-              onClick={() => setActive(c.id)}
-              className={`h-11 shrink-0 whitespace-nowrap border-b-2 text-[12px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                active === c.id
-                  ? "-mb-px border-burgundy text-burgundy"
-                  : "border-transparent text-taupe hover:text-espresso"
-              }`}
-            >
-              {c.title}
-            </button>
-          ))}
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            {rateChart.map((c) => (
+              <button
+                key={c.id}
+                role="tab"
+                aria-selected={active === c.id}
+                onClick={() => setActive(c.id)}
+                className={`flex min-h-[44px] items-center border-b-2 px-1 text-[12px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                  active === c.id
+                    ? "border-burgundy font-bold text-burgundy"
+                    : "border-transparent text-espresso/65 hover:text-espresso"
+                }`}
+              >
+                {c.title}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Mobile: active category only · Desktop: full menu in two columns */}

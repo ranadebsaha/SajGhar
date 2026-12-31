@@ -26,11 +26,21 @@ export const galleryPhotos: GalleryPhoto[] = [
   { src: "/images/bridal/bridal-07.webp", alt: "Bride in a red saree standing with the lead beautician", category: "bridal", title: "Bride With Runa Saha" },
   { src: "/images/bridal/bridal-08.webp", alt: "Bride in a red and gold saree seated with the lead beautician", category: "bridal", title: "Finished Bridal Look", tall: true },
   { src: "/images/bridal/bridal-09.webp", alt: "Bride in a yellow and pink saree with gold jewellery", category: "bridal", title: "Yellow Saree Bride" },
+  { src: "/images/bridal/bridal-10.webp", alt: "Bride in a maroon and gold saree with maang tikka, nath and mehandi hands", category: "bridal", title: "Maroon Saree Bridal", tall: true },
   { src: "/images/reception/reception-01.webp", alt: "Woman in a blue saree with gold jewellery, seated reception look", category: "reception", title: "Blue Saree Reception" },
   { src: "/images/reception/reception-02.webp", alt: "Woman in a blue saree with gold jewellery, reception portrait", category: "reception", title: "Reception Portrait" },
   { src: "/images/reception/reception-03.webp", alt: "Woman in a yellow and pink saree with gold jewellery, reception style look", category: "reception", title: "Reception Look", tall: true },
   { src: "/images/mehndi/mehndi-01.webp", alt: "Bride in a blue saree showing detailed mehndi on her hands", category: "mehndi", title: "Mehndi Hands", tall: true },
   { src: "/images/mehndi/mehndi-02.webp", alt: "Bride in a blue saree with mehndi on her hands and arms", category: "mehndi", title: "Bridal Mehndi", tall: true },
+  { src: "/images/hair-skin/hair-01.webp", alt: "Back view of long straight dark hair after a smoothing session", category: "hair-skin", title: "Long Straight Hair", tall: true },
+  { src: "/images/hair-skin/hair-02.webp", alt: "Back view of long hair with soft natural waves", category: "hair-skin", title: "Soft Natural Waves", tall: true },
+  { src: "/images/hair-skin/hair-03.webp", alt: "Stylist lifting sections of long wavy hair at the crown", category: "hair-skin", title: "Crown Styling", tall: true },
+  { src: "/images/hair-skin/hair-04.webp", alt: "Client seated while her hair is being styled at the salon", category: "hair-skin", title: "Styling Session", tall: true },
+  { src: "/images/hair-skin/hair-05.webp", alt: "Back view of long hair with full volume and bounce", category: "hair-skin", title: "Volume and Bounce", tall: true },
+  { src: "/images/hair-skin/hair-06.webp", alt: "Side profile of a classic chin-length bob haircut", category: "hair-skin", title: "Classic Bob Cut", tall: true },
+  { src: "/images/hair-skin/hair-07.webp", alt: "Back view of long layered hair with soft waves", category: "hair-skin", title: "Long Layered Waves", tall: true },
+  { src: "/images/hair-skin/hair-08.webp", alt: "Back view of long sleek straight hair with a shiny finish", category: "hair-skin", title: "Sleek Straight Finish", tall: true },
+  { src: "/images/hair-skin/hair-09.webp", alt: "Back view of shoulder-length hair with curled ends", category: "hair-skin", title: "Shoulder-Length Curls", tall: true },
 ];
 
 export const galleryFilters: { id: GalleryCategory; label: string }[] = [
@@ -38,4 +48,5 @@ export const galleryFilters: { id: GalleryCategory; label: string }[] = [
   { id: "bridal", label: "Bridal" },
   { id: "reception", label: "Reception" },
   { id: "mehndi", label: "Mehndi" },
+  { id: "hair-skin", label: "Hair & Skin" },
 ];

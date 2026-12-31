@@ -19,6 +19,7 @@ const links = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -27,11 +28,38 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /* Scroll-spy - highlights the nav link of the section in view */
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    for (const l of links) {
+      const el = document.getElementById(l.href.slice(1));
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  /* Escape closes the mobile drawer */
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
@@ -46,21 +74,29 @@ export default function Header() {
             <BrandLogo variant="light" />
           </a>
 
-          <div className="hidden items-center gap-7 md:flex">
-            <nav className="flex items-center gap-6" aria-label="Primary">
-              {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  className="text-[13px] font-medium uppercase tracking-[0.08em] text-espresso/75 transition-colors hover:text-burgundy"
-                >
-                  {l.label}
-                </a>
-              ))}
+          <div className="hidden items-center gap-5 lg:flex">
+            <nav className="flex items-center gap-5" aria-label="Primary">
+              {links.map((l) => {
+                const active = activeSection === l.href.slice(1);
+                return (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    aria-current={active ? "true" : undefined}
+                    className={`border-b-2 pb-0.5 text-[13px] font-medium uppercase tracking-[0.08em] transition-colors ${
+                      active
+                        ? "border-burgundy text-burgundy"
+                        : "border-transparent text-espresso/75 hover:text-burgundy"
+                    }`}
+                  >
+                    {l.label}
+                  </a>
+                );
+              })}
             </nav>
             <a
               href={telLink}
-              className="flex h-11 items-center gap-2 text-[13px] font-semibold text-burgundy"
+              className="hidden h-11 items-center gap-2 text-[13px] font-semibold text-burgundy xl:flex"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               {studio.callDisplay}
@@ -80,7 +116,7 @@ export default function Header() {
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
-            className="flex h-11 w-11 items-center justify-center text-burgundy transition-colors hover:bg-champagne md:hidden"
+            className="flex h-11 w-11 items-center justify-center text-burgundy transition-colors hover:bg-champagne lg:hidden"
           >
             <Menu className="h-6 w-6" />
           </button>
@@ -91,7 +127,7 @@ export default function Header() {
         {open && (
           <>
             <motion.div
-              className="fixed inset-0 z-50 bg-espresso/50 md:hidden"
+              className="fixed inset-0 z-50 bg-espresso/50 lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -99,7 +135,7 @@ export default function Header() {
             />
             <motion.nav
               aria-label="Mobile navigation"
-              className="fixed inset-y-0 right-0 z-50 flex w-[80%] max-w-xs flex-col border-l border-gold/30 bg-ivory p-6 md:hidden"
+              className="fixed inset-y-0 right-0 z-50 flex w-[80%] max-w-xs flex-col border-l border-gold/30 bg-ivory p-6 lg:hidden"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
@@ -123,10 +159,15 @@ export default function Header() {
                     key={l.href}
                     href={l.href}
                     onClick={() => setOpen(false)}
+                    aria-current={activeSection === l.href.slice(1) ? "true" : undefined}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.05 * i + 0.08 }}
-                    className="flex h-[52px] items-center border-b border-gold/20 font-serif text-[22px] text-espresso transition-colors hover:text-burgundy"
+                    className={`flex h-[52px] items-center border-b border-gold/20 font-serif text-[22px] transition-colors ${
+                      activeSection === l.href.slice(1)
+                        ? "text-burgundy"
+                        : "text-espresso hover:text-burgundy"
+                    }`}
                   >
                     {l.label}
                   </motion.a>

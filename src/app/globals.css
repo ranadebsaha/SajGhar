@@ -22,6 +22,19 @@ body {
   color: var(--ink);
   overflow-x: hidden;
   font-family: var(--font-jakarta), system-ui, sans-serif;
+  /* Prices and figures stay scannable - no oldstyle figures anywhere */
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Visible keyboard focus on every interactive control */
+:focus-visible {
+  outline: 2px solid var(--sindoor);
+  outline-offset: 2px;
+}
+/* Gold ring on dark surfaces (footer, lightbox/certificate modals) */
+footer :focus-visible,
+[role="dialog"] :focus-visible {
+  outline-color: var(--gold);
 }
 
 /* Sticky header - flat alabaster, hairline gold rule */
@@ -70,13 +83,22 @@ body {
   border: none;
 }
 
-/* Swiper pagination - small gold marks, not pills */
+/* Swiper pagination - small gold marks, not pills.
+   The ::after pseudo-element expands the tap area to ~44px tall without
+   changing the visual mark. */
 .swiper-pagination-bullet {
   background: #b8925a !important;
   opacity: 0.35 !important;
   border-radius: 0 !important;
   width: 18px !important;
   height: 2px !important;
+  position: relative;
+  margin: 0 6px !important;
+}
+.swiper-pagination-bullet::after {
+  content: "";
+  position: absolute;
+  inset: -21px -6px;
 }
 .swiper-pagination-bullet-active { opacity: 1 !important; }
 

@@ -12,12 +12,12 @@
  *   public/images/reception/ …    → reception looks
  *   public/images/mehndi/ …       → mehndi
  *   public/images/party/ …        → party looks (no real photos yet)
- *   public/images/hair-skin/ …    → hair & skin (no real photos yet)
+ *   public/images/hair-skin/ …    → hair & skin
  *
- * COMING SOON categories: "Party Look" and "Hair & Skin" have no real
- * photos yet, so their gallery filter tabs stay hidden. To enable one
- * later, drop WebP files (with -480/-800/-1200 variants) into its folder
- * above - the photos and its tab appear automatically on the next dev/build.
+ * COMING SOON category: "Party Look" has no real photos yet, so its gallery
+ * filter tab stays hidden. To enable it later, drop WebP files (with
+ * -480/-800/-1200 variants) into its folder above - the photos and its tab
+ * appear automatically on the next dev/build.
  *
  * BEFORE / AFTER: no real before/after pair exists yet, so the slider is
  * hidden (it is not rendered in src/app/page.tsx). To enable it later:
@@ -38,6 +38,7 @@ export const studio = {
   address: "Khajurdihi, Katwa, West Bengal, India",
   mapsUrl: "https://share.google/cpmn0BOV5FdbDbgCv",
   facebook: "https://www.facebook.com/runa.saha.7798",
+  email: "runasahasajghar@gmail.com",
 
   /** WhatsApp ONLY - always link via wa.me, never tel: */
   whatsappNumber: "919475345201",
@@ -78,8 +79,8 @@ export const srcSetFor = (src: string) => {
  * 4-column (desktop) grid automatically as more are added.
  *
  * TO ADD MORE CERTIFICATES LATER: drop the WebP files into
- * public/images/certificates/ as cert-01.webp, cert-02.webp, cert-03.webp
- * and cert-04.webp, then uncomment / copy the entries below - no other
+ * public/images/certificates/ as cert-02.webp, cert-03.webp, cert-04.webp
+ * and cert-05.webp, then uncomment / copy the entries below - no other
  * file needs to change.
  * ─────────────────────────────────────────────────────────────────────────── */
 export interface Certification {
@@ -96,11 +97,17 @@ export const certifications: Certification[] = [
     title: "Certified Beauty Training",
     subtitle: "Completion & Certification Presentation",
   },
+  {
+    src: "/images/certificates/cert-01.webp",
+    alt: "Runa Saha receiving a participation certificate at a beauty training event",
+    title: "Participation Certificate",
+    subtitle: "Beauty Training & Event",
+  },
   // Add future certificates here, e.g.:
-  // { src: "/images/certificates/cert-01.webp", alt: "...", title: "...", subtitle: "..." },
   // { src: "/images/certificates/cert-02.webp", alt: "...", title: "...", subtitle: "..." },
   // { src: "/images/certificates/cert-03.webp", alt: "...", title: "...", subtitle: "..." },
   // { src: "/images/certificates/cert-04.webp", alt: "...", title: "...", subtitle: "..." },
+  // { src: "/images/certificates/cert-05.webp", alt: "...", title: "...", subtitle: "..." },
 ];
 
 /** wa.me deep link (WhatsApp number only) with an optional custom message */
@@ -128,28 +135,25 @@ export const beforeAfter = {
 };
 
 /* ── Google Form → Google Sheet wiring (FEEDBACK form) ─────────────────────
- * 1. Create a Google Form with these questions (in order):
- *      Your Name (Short answer, required)
- *      Phone / Email (Short answer, optional)
- *      Service Taken (Dropdown)
- *      Rating (Linear scale 1-5, or Multiple choice 1-5)
- *      Your Feedback / Review (Paragraph, required)
- * 2. Link responses to a Google Sheet (Responses → green Sheets icon).
- * 3. Form menu → "Get pre-filled link" → submit dummy values → copy the
- *    entry.XXXXX id of each question into `fields` below.
- * 4. Paste the /formResponse URL as actionUrl and /viewform URL as viewUrl.
- * Submissions POST with mode:"no-cors" + FormData, landing directly in the
- * linked Sheet. No backend, no database.
+ * Live form - submissions POST with mode:"no-cors" + FormData and land
+ * directly in the linked Google Sheet. No backend, no database.
+ * The form questions (in order): Your Name, Phone / Email (optional),
+ * Service Taken (dropdown), Rating (1-5), Your Feedback / Review.
+ * To re-point at a different form: replace actionUrl/viewUrl and copy each
+ * question's entry.XXXXX id from the form's "Get pre-filled link" into
+ * `fields` below.
  * ─────────────────────────────────────────────────────────────────────────── */
 export const googleForm = {
-  actionUrl: "https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse",
-  viewUrl: "https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform",
+  actionUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSdOinLKv1uL_YOJQ5jfkAJ17LDdRlqay0KFlPP_7POG5uvazQ/formResponse",
+  viewUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSdOinLKv1uL_YOJQ5jfkAJ17LDdRlqay0KFlPP_7POG5uvazQ/viewform",
   fields: {
-    name: "entry.1111111111", // Your Name
-    contact: "entry.2222222222", // Phone / Email (optional)
-    service: "entry.3333333333", // Service Taken
-    rating: "entry.4444444444", // Rating (1-5)
-    feedback: "entry.5555555555", // Your Feedback / Review
+    name: "entry.1346302010", // Your Name
+    phone: "entry.151163140", // Phone / Email (optional)
+    service: "entry.2136610653", // Service Taken
+    rating: "entry.85456144", // Rating (1-5)
+    feedback: "entry.1044504141", // Your Feedback / Review
   },
 };
 
@@ -300,5 +304,41 @@ export const testimonials: Testimonial[] = [
     quote:
       "Booked a party look on short notice and she made me feel like a star. My first choice in Katwa, every time.",
     rating: 5,
+  },
+];
+
+/* ── FAQ - editorial accordion + FAQPage JSON-LD ─────────────────────────── */
+export interface Faq {
+  question: string;
+  answer: string;
+}
+
+export const faqs: Faq[] = [
+  {
+    question: "How do I book an appointment or bridal date?",
+    answer: `Message us on WhatsApp at ${studio.whatsappDisplay} or call ${studio.callDisplay}. For the wedding season, please book your bridal date early - preferred dates fill up fast.`,
+  },
+  {
+    question: "Do you offer bridal makeup trials or packages?",
+    answer:
+      "Yes - bridal trials and packages are available based on the look you want and your event date. Message us on WhatsApp or call to discuss the details.",
+  },
+  {
+    question: "Are prices fixed or can they vary?",
+    answer:
+      "The rate chart lists our base prices. The final quote can vary with hair length, skin or service needs, or the bridal package you choose - we always confirm the price with you before we begin.",
+  },
+  {
+    question: "Do you accept UPI and cash?",
+    answer: "Yes - we accept both UPI and cash at the parlour.",
+  },
+  {
+    question: "Where is Saj Ghar located and what are your timings?",
+    answer: `We are at ${studio.location}. We work by appointment - call or WhatsApp to confirm availability before you visit.`,
+  },
+  {
+    question: "Can I reschedule an appointment?",
+    answer:
+      "Yes - please inform us on WhatsApp or call in advance and we will arrange a new time for you.",
   },
 ];

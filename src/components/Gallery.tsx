@@ -65,31 +65,33 @@ export default function Gallery() {
           </div>
         </Reveal>
 
-        {/* Underline filter rail */}
+        {/* Underline filter rail - wrapped so every filter stays visible */}
         <Reveal delay={0.06} className="mt-2">
           <div
             role="tablist"
             aria-label="Filter portfolio"
-            className="no-scrollbar -mx-5 flex gap-6 overflow-x-auto border-b border-gold/30 px-5"
+            className="border-b border-gold/30 pb-2"
           >
-            {galleryFilters.map((f) => {
-              const active = filter === f.id;
-              return (
-                <button
-                  key={f.id}
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFilter(f.id)}
-                  className={`h-12 shrink-0 whitespace-nowrap border-b-2 text-[12px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                    active
-                      ? "-mb-px border-burgundy text-burgundy"
-                      : "border-transparent text-taupe hover:text-espresso"
-                  }`}
-                >
-                  {f.label}
-                </button>
-              );
-            })}
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
+              {galleryFilters.map((f) => {
+                const active = filter === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setFilter(f.id)}
+                    className={`flex min-h-[44px] items-center border-b-2 px-1 text-[12px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                      active
+                        ? "border-burgundy font-bold text-burgundy"
+                        : "border-transparent text-espresso/65 hover:text-espresso"
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
 
