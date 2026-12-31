@@ -1,27 +1,47 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 const TITLE = "Saj Ghar - Ladies Beauty Parlour & Salon | Khajurdihi, Katwa, West Bengal";
 const DESCRIPTION =
   "Saj Ghar - Ladies Beauty Parlour & Salon in Khajurdihi, Katwa, West Bengal. Bridal makeup by Runa Saha, hair, facials, waxing, manicure & pedicure. Look Beautiful, Feel Confident.";
 
-/* Self-hosted via next/font - no Google Fonts request chain, fonts are
-   preloaded from our own origin with metric-matched fallbacks, which
-   removes the font render delay and font-swap layout shift. */
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+/* Self-hosted variable fonts (woff2 in src/fonts/, latin + latin-ext subsets
+   incl. the rupee sign). next/font/local - no build-time font download, so
+   CI runners and offline builds work. Files are
+   served from our own origin with metric-matched fallbacks, which removes
+   the font render delay and font-swap layout shift. */
+const cormorant = localFont({
+  src: [
+    {
+      path: "../fonts/cormorant-garamond-normal.woff2",
+      weight: "300 700",
+      style: "normal",
+    },
+    {
+      path: "../fonts/cormorant-garamond-italic.woff2",
+      weight: "300 700",
+      style: "italic",
+    },
+  ],
   variable: "--font-cormorant",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
+  fallback: ["Georgia", "serif"],
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const jakarta = localFont({
+  src: [
+    {
+      path: "../fonts/plus-jakarta-sans-normal.woff2",
+      weight: "200 800",
+      style: "normal",
+    },
+  ],
   variable: "--font-jakarta",
   display: "swap",
+  adjustFontFallback: "Arial",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {

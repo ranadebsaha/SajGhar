@@ -41,9 +41,16 @@ numbers in components.
   - Mapped to Tailwind: `ivory`, `champagne`, `burgundy`, `burgundyDeep`, `gold`, `espresso`, `taupe`
 - **Fonts:** `Cormorant Garamond` (serif headings) + `Plus Jakarta Sans` (body).
   **100% English UI — no Bengali script anywhere; do not re-add the
-  `Noto Serif Bengali` font.** Self-hosted via `next/font/google` in
-  `layout.tsx` (variables `--font-cormorant` / `--font-jakarta` on `<html>`);
-  never an inline `<style>` tag — that caused a React hydration error.
+  `Noto Serif Bengali` font.** Self-hosted via `next/font/local` in
+  `layout.tsx` (variables `--font-cormorant` / `--font-jakarta` on `<html>`).
+  The woff2 variable fonts live in `src/fonts/` (latin + latin-ext subsets,
+  including the ₹ glyph; OFL license texts sit alongside them). We moved off
+  `next/font/google` because it downloads font CSS at build time and fails on
+  network-restricted CI runners — builds are now fully offline-capable.
+  Never an inline `<style>` tag — that caused a React hydration error.
+  Known upstream quirk: local **Windows** builds don't emit font preload
+  links (Next.js issue #102771 — empty `next-font-manifest.json` on
+  Windows); Linux CI/Vercel builds are unaffected.
   Small gold text on light backgrounds must use the `goldText` token
   (`#7A5A24`, WCAG AA) — plain `gold` (`#B8925A`) fails contrast there.
 - **Images:** every `public/images/**/*.webp` also has `-480` / `-800` /
@@ -147,6 +154,11 @@ numbers in components.
   the folder contents on every dev/build, so deletions reflow the grid
   automatically. The generated file is committed so fresh clones typecheck
   before the first script run.
+- **Self-hosted fonts via `next/font/local`** — `next/font/google` fetched
+  font CSS from Google's servers at build time, which broke CI runs on
+  runners without access to those hosts. The variable woff2 files are now
+  committed in `src/fonts/` and read from disk at build time, so lint /
+  typecheck / build need zero network access.
 - **Developer credit:** the footer bottom bar reads "Built by DevSaha Tech"
   linking to `https://devsaha.tech` (`target="_blank" rel="noopener noreferrer"`),
   sourced from the `developer` export in `src/data/sajghorData.ts` — never
