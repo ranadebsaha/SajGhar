@@ -129,7 +129,7 @@ export default function About() {
                     sizes={single ? "(min-width: 640px) 576px, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
                     alt={cert.alt}
                     loading="lazy"
-                    className={`w-full object-cover ${single ? "aspect-[4/3]" : "aspect-[3/4]"}`}
+                    className="aspect-[4/3] w-full bg-champagne/50 object-contain"
                   />
                   <span className="block px-1 pb-1 pt-3">
                     <span className="block font-serif text-lg font-semibold leading-snug text-espresso">

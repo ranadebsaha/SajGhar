@@ -21,10 +21,18 @@
 - Facebook: https://www.facebook.com/runa.saha.7798
 - Directions: https://share.google/cpmn0BOV5FdbDbgCv
 
+## Links
+
+- [Home](https://sajghar.vercel.app/)
+- [Gallery](https://sajghar.vercel.app/gallery)
+- [Google Maps](https://share.google/cpmn0BOV5FdbDbgCv)
+- [Facebook](https://www.facebook.com/runa.saha.7798)
+- [Email](mailto:runasahasajghar@gmail.com)
+
 ## Pages
 
-- Homepage (services, rate chart, curated 6-photo portfolio preview, reviews, feedback): https://sajghar.vercel.app
-- Full portfolio gallery (all photos, category filters, pagination): https://sajghar.vercel.app/gallery
-- Rate chart section: https://sajghar.vercel.app/#rate-chart
-- About and certifications: https://sajghar.vercel.app/#about
-- FAQ section: https://sajghar.vercel.app/#faq
+- [Homepage - services, rate chart, curated 6-photo portfolio preview, reviews, feedback](https://sajghar.vercel.app/)
+- [Full portfolio gallery - all photos, category filters, pagination](https://sajghar.vercel.app/gallery)
+- [Rate chart section](https://sajghar.vercel.app/#rate-chart)
+- [About and certifications](https://sajghar.vercel.app/#about)
+- [FAQ section](https://sajghar.vercel.app/#faq)

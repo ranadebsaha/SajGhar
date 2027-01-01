@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { whatsappFor, type GalleryPhoto } from "@/data/sajghorData";
@@ -22,20 +22,58 @@ export default function Lightbox({
   onClose: () => void;
   onStep: (delta: number) => void;
 }) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const next = useCallback(() => onStep(1), [onStep]);
+  const prev = useCallback(() => onStep(-1), [onStep]);
+
+  const isOpen = index !== null;
+
+  // Focus management: move focus inside on open, restore it on close.
   useEffect(() => {
-    if (index === null) return;
+    if (!isOpen) return;
+    previouslyFocusedRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+    return () => {
+      document.body.style.overflow = "";
+      previouslyFocusedRef.current?.focus();
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") onStep(1);
       if (e.key === "ArrowLeft") onStep(-1);
     };
     window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [index, onClose, onStep]);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, onClose, onStep]);
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    const touch = e.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start) return;
+    const touch = e.changedTouches[0];
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+    if (Math.abs(deltaX) > Math.abs(deltaY)) {
+      if (deltaX < -50) next();
+      else if (deltaX > 50) prev();
+    }
+  };
 
   const current = index !== null ? photos[index] : null;
 
@@ -54,6 +92,7 @@ export default function Lightbox({
           <div className="flex h-14 shrink-0 items-center justify-between border-b border-ivory/15 px-4">
             <p className="font-serif text-xl font-semibold text-ivory">{current.title}</p>
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={onClose}
               aria-label="Close photo viewer"
@@ -62,7 +101,11 @@ export default function Lightbox({
               <X className="h-6 w-6" />
             </button>
           </div>
-          <div className="relative flex min-h-0 flex-1 items-center justify-center px-12 py-4">
+          <div
+            className="relative flex min-h-0 flex-1 items-center justify-center px-12 py-4"
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+          >
             <button
               type="button"
               onClick={() => onStep(-1)}

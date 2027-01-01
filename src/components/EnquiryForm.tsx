@@ -82,8 +82,8 @@ export default function EnquiryForm() {
                     Thank You So Much
                   </h3>
                   <p className="mt-2 max-w-sm text-sm leading-relaxed text-taupe">
-                    Your feedback has been shared with us and it truly means the
-                    world. We look forward to pampering you again soon.
+                    Thank you! Your feedback has been sent. If it doesn&apos;t
+                    go through, feel free to message us on WhatsApp.
                   </p>
                   <button
                     type="button"
@@ -176,6 +176,11 @@ export default function EnquiryForm() {
                       message us on WhatsApp instead.
                     </p>
                   )}
+
+                  <p className="text-xs leading-relaxed text-taupe">
+                    Your feedback is submitted via Google Forms and kept only
+                    to respond to your review or enquiry.
+                  </p>
 
                   <button
                     type="submit"

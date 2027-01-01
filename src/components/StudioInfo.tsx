@@ -36,9 +36,9 @@ export default function StudioInfo() {
 
           {/* Quick links */}
           <div>
-            <h3 className="border-b border-gold/40 pb-3 font-serif text-[22px] font-semibold text-gold">
+            <h2 className="border-b border-gold/40 pb-3 font-serif text-[22px] font-semibold text-gold">
               Quick Links
-            </h3>
+            </h2>
             <nav className="mt-3 flex flex-col">
               {quickLinks.map((link) => (
                 <a key={link.href} href={link.href} className={linkCls}>
@@ -51,9 +51,9 @@ export default function StudioInfo() {
 
           {/* Visit */}
           <div>
-            <h3 className="border-b border-gold/40 pb-3 font-serif text-[22px] font-semibold text-gold">
+            <h2 className="border-b border-gold/40 pb-3 font-serif text-[22px] font-semibold text-gold">
               Visit Us
-            </h3>
+            </h2>
             <p className="mt-4 flex items-start gap-2.5 text-sm leading-relaxed text-ivory/85">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
               {studio.location}
@@ -75,9 +75,9 @@ export default function StudioInfo() {
 
           {/* Connect - call number uses tel:, WhatsApp number uses wa.me */}
           <div>
-            <h3 className="border-b border-gold/40 pb-3 font-serif text-[22px] font-semibold text-gold">
+            <h2 className="border-b border-gold/40 pb-3 font-serif text-[22px] font-semibold text-gold">
               Connect
-            </h3>
+            </h2>
             <div className="mt-3 flex flex-col">
               <a href={telLink} className={linkCls}>
                 <Phone className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />

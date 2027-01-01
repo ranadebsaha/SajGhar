@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Phone, X } from "lucide-react";
@@ -26,6 +26,8 @@ export default function Header() {
   const [activeSection, setActiveSection] = useState("");
   const pathname = usePathname();
   const onHome = pathname === "/";
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   /** Hash links stay same-document on the homepage, absolute elsewhere. */
   const resolveHref = (l: (typeof links)[number]) =>
@@ -63,14 +65,20 @@ export default function Header() {
     };
   }, [open]);
 
-  /* Escape closes the mobile drawer */
+  /* Escape closes the mobile drawer; focus moves inside on open and is
+     restored to the hamburger button on close */
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    closeButtonRef.current?.focus();
+    const hamburger = hamburgerRef.current;
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      hamburger?.focus();
+    };
   }, [open]);
 
   return (
@@ -124,9 +132,12 @@ export default function Header() {
           </div>
 
           <button
+            ref={hamburgerRef}
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
+            aria-haspopup="dialog"
+            aria-expanded={open}
             className="flex h-11 w-11 items-center justify-center text-burgundy transition-colors hover:bg-champagne lg:hidden"
           >
             <Menu className="h-6 w-6" />
@@ -146,7 +157,9 @@ export default function Header() {
             />
             <motion.nav
               aria-label="Mobile navigation"
-              className="fixed inset-y-0 right-0 z-50 flex w-[80%] max-w-xs flex-col border-l border-gold/30 bg-ivory p-6 lg:hidden"
+              role="dialog"
+              aria-modal="true"
+              className="fixed inset-y-0 right-0 z-50 flex max-h-[100dvh] w-[80%] max-w-xs flex-col overflow-y-auto overscroll-contain border-l border-gold/30 bg-ivory p-6 lg:hidden"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
@@ -155,6 +168,7 @@ export default function Header() {
               <div className="flex items-center justify-between border-b border-gold/30 pb-4">
                 <BrandLogo variant="light" />
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
