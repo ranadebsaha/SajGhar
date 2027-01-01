@@ -15,6 +15,16 @@ import { faqs, rateChart, studio } from "@/data/sajghorData";
 
 const SITE_URL = "https://sajghar.vercel.app";
 
+// Give Google a consistent brand-level site name alongside the page title.
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: `${SITE_URL}/`,
+  name: "Saj Ghar",
+  alternateName: ["Sajghar", "Saj Ghar Katwa"],
+};
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -104,6 +114,10 @@ const beautySalonJsonLd = {
 export default function Home() {
   return (
     <main className="min-h-screen bg-ivory">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(beautySalonJsonLd) }}
