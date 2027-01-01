@@ -58,7 +58,7 @@ export default function StudioInfo() {
             </p>
             <p className="mt-3 flex items-start gap-2.5 text-sm leading-relaxed text-ivory/85">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-              By Appointment - Call or WhatsApp to confirm
+              {studio.hours} (Call or WhatsApp to confirm)
             </p>
             <a
               href={studio.mapsUrl}

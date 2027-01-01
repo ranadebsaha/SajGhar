@@ -62,7 +62,7 @@ export default function Hero() {
             className="mt-4 max-w-sm text-[15px] leading-relaxed text-ivory/85 lg:text-taupe"
           >
             {studio.secondaryTagline}. Bridal makeup, hair, facials and complete
-            parlour care by {studio.leadBeautician} at {studio.location}.
+            parlour care by {studio.leadBeautician} in {studio.area}.
           </motion.p>
 
           <motion.div {...fade(0.34)} className="mt-7 flex flex-col gap-3 min-[420px]:flex-row lg:flex-row">

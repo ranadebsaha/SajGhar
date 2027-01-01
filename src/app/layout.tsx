@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const TITLE = "Saj Ghar - Ladies Beauty Parlour & Salon | Khajurdihi, Katwa, West Bengal";
+const TITLE = "Saj Ghar - Ladies Beauty Parlour & Bridal Makeup in Katwa 713150";
 const DESCRIPTION =
-  "Saj Ghar - Ladies Beauty Parlour & Salon in Khajurdihi, Katwa, West Bengal. Bridal makeup by Runa Saha, hair, facials, waxing, manicure & pedicure. Look Beautiful, Feel Confident.";
+  "Saj Ghar (Sajghar) - ladies beauty parlour & bridal makeup studio in Khajurdihi, Katwa, Purba Bardhaman, West Bengal 713150. Open daily 9:30 AM - 8:15 PM.";
 
 /* Self-hosted variable fonts (woff2 in src/fonts/, latin + latin-ext subsets
    incl. the rupee sign). next/font/local - no build-time font download, so
@@ -50,12 +50,39 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   keywords: [
     "Saj Ghar",
+    "Sajghar",
+    "Sajghor",
+    "Saj Ghar Katwa",
+    "Sajghar Khajurdihi",
+    "Sajghar Katwa",
+    "Saj Ghar Bardhaman",
     "ladies beauty parlour Katwa",
+    "best ladies beauty parlour in Katwa",
+    "ladies beauty parlour Khajurdihi",
     "bridal makeup Katwa",
     "Runa Saha",
+    "Runa Saha makeup artist",
     "Khajurdihi salon",
+    "Katwa Koichar Road beauty parlour",
+    "Purba Bardhaman bridal makeup",
+    "Burdwan beauty parlour",
+    "beauty parlour 713150",
     "West Bengal beauty parlour",
+    // Bangla / Banglish search variants - metadata only, visible UI stays English
+    "সাজঘর বিউটি পার্লার কাটোয়া",
+    "খাজুরডিহি বিউটি পার্লার",
+    "সাজঘর কাটোয়া",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,

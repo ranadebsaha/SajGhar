@@ -34,8 +34,13 @@ export const studio = {
   secondaryTagline: "Your Beauty, Our Priority",
   heroHeadline: "Look Beautiful, Feel Confident",
   leadBeautician: "Runa Saha",
-  location: "Khajurdihi, Katwa, West Bengal, India",
-  address: "Khajurdihi, Katwa, West Bengal, India",
+  /** Full NAP address - matches the Google Business Profile exactly */
+  location: "Katwa - Koichar Road, Khajurdihi, Koichor, Katwa, West Bengal 713150",
+  address: "Katwa - Koichar Road, Khajurdihi, Koichor, Katwa, West Bengal 713150",
+  /** Short regional phrase for natural prose mentions (Hero / About) */
+  area: "Khajurdihi, Katwa, Purba Bardhaman (Burdwan), West Bengal",
+  /** Opening hours - matches the Google Business Profile exactly */
+  hours: "Daily: 9:30 AM - 8:15 PM",
   mapsUrl: "https://share.google/cpmn0BOV5FdbDbgCv",
   facebook: "https://www.facebook.com/runa.saha.7798",
   email: "runasahasajghar@gmail.com",

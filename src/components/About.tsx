@@ -49,8 +49,8 @@ export default function About() {
             At Saj Ghar, every appointment is personal. Lead beautician{" "}
             <span className="font-semibold text-espresso">{studio.leadBeautician}</span>{" "}
             brings professional training, premium products and a gentle hand to
-            brides and regulars across Katwa - from an everyday eyebrow threading
-            to a complete bridal transformation.
+            brides and regulars across Katwa and Purba Bardhaman (Burdwan) - from
+            an everyday eyebrow threading to a complete bridal transformation.
           </p>
           <p className="mt-4 max-w-md text-[15px] leading-relaxed text-taupe">
             Visit us at {studio.location}, or send a WhatsApp message to book

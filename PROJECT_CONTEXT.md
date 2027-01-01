@@ -5,9 +5,17 @@ without asking redundant questions.
 
 ## Brand & Location
 
-- **Brand:** SAJ GHAR — Ladies Beauty Parlour & Salon (**100% English UI — no Bengali script anywhere** in the UI, metadata, or data file)
+- **Brand:** SAJ GHAR — Ladies Beauty Parlour & Salon (**100% English visible UI
+  and data file — no Bengali script there**. Metadata keywords, JSON-LD
+  `alternateName` and `public/llms.txt` MAY carry Bangla search variants like
+  `সাজঘর` for local SEO - never in visible UI text)
 - **Beautician:** Runa Saha
-- **Location:** Khajurdihi, Katwa, West Bengal, India
+- **Location (GBP-exact NAP):** Katwa - Koichar Road, Khajurdihi, Koichor,
+  Katwa, West Bengal **713150**, India (`studio.location` in
+  `src/data/sajghorData.ts`; short prose form `studio.area` =
+  "Khajurdihi, Katwa, Purba Bardhaman (Burdwan), West Bengal")
+- **Hours (GBP-exact):** Daily 9:30 AM - 8:15 PM (`studio.hours`)
+- **Alternate spellings:** Sajghar, Sajghor (used in metadata/JSON-LD)
 - **Tagline:** "Look Beautiful, Feel Confident"
 - Prices are in **₹ (INR)**. There are **no Dhaka/Bangladesh/৳ references anywhere**.
 
@@ -61,6 +69,16 @@ numbers in components.
   `/robots.txt` and `/sitemap.xml`; `public/llms.txt` describes the business
   for AI agents. Security headers (CSP, COOP, X-Frame-Options) live in
   `next.config.mjs`.
+- **Local SEO:** `src/app/page.tsx` emits two JSON-LD blocks - `BeautySalon`
+  (NAP matching the Google Business Profile exactly: address, PIN 713150,
+  daily 09:30-20:15 hours, call-only telephone, areaServed, `hasOfferCatalog`
+  built from `rateChart`; **no `aggregateRating`** - no verified review counts
+  exist) and `FAQPage` (from `faqs`). `layout.tsx` metadata targets local
+  queries (title ~64 chars, description ~156 chars, spelling variants +
+  Bangla keywords, `robots` with googleBot max-image-preview/max-snippet).
+  `robots.ts` explicitly allows Googlebot, Bingbot, Yahoo Slurp, DuckDuckBot,
+  Bravebot and AI crawlers (GPTBot, PerplexityBot, ClaudeBot, Google-Extended,
+  etc.). Keep NAP identical everywhere: data file, footer, JSON-LD, llms.txt.
 - **Logo:** `src/components/BrandLogo.tsx` — reusable inline SVG monogram:
   antique-gold (`#B8925A`) hairline arch enclosing serif `SG` initials
   (`variant="light"` = sindoor initials for light backgrounds,
