@@ -1,25 +1,35 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Phone, X } from "lucide-react";
 import { studio, telLink, whatsappLink } from "@/data/sajghorData";
 import WhatsAppIcon from "./WhatsAppIcon";
 import BrandLogo from "./BrandLogo";
 
+/* Hash links scroll on the homepage; from other routes (e.g. /gallery) they
+   navigate home first. `id` drives the scroll-spy; the Gallery route link has
+   no homepage section. */
 const links = [
-  { href: "#looks", label: "Looks" },
-  { href: "#portfolio", label: "Portfolio" },
-  { href: "#rate-chart", label: "Rate Chart" },
-  { href: "#about", label: "About" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#feedback", label: "Feedback" },
+  { href: "#looks", id: "looks", label: "Looks" },
+  { href: "/gallery", id: null, label: "Gallery" },
+  { href: "#rate-chart", id: "rate-chart", label: "Rate Chart" },
+  { href: "#about", id: "about", label: "About" },
+  { href: "#reviews", id: "reviews", label: "Reviews" },
+  { href: "#feedback", id: "feedback", label: "Feedback" },
 ];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+
+  /** Hash links stay same-document on the homepage, absolute elsewhere. */
+  const resolveHref = (l: (typeof links)[number]) =>
+    l.id === null || onHome ? l.href : `/${l.href}`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -39,7 +49,8 @@ export default function Header() {
       { rootMargin: "-40% 0px -55% 0px" }
     );
     for (const l of links) {
-      const el = document.getElementById(l.href.slice(1));
+      if (l.id === null) continue;
+      const el = document.getElementById(l.id);
       if (el) observer.observe(el);
     }
     return () => observer.disconnect();
@@ -70,18 +81,18 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href="#top" aria-label="Saj Ghar - home">
+          <a href={onHome ? "#top" : "/"} aria-label="Saj Ghar - home">
             <BrandLogo variant="light" />
           </a>
 
           <div className="hidden items-center gap-5 lg:flex">
             <nav className="flex items-center gap-5" aria-label="Primary">
               {links.map((l) => {
-                const active = activeSection === l.href.slice(1);
+                const active = l.id !== null && activeSection === l.id;
                 return (
                   <a
                     key={l.href}
-                    href={l.href}
+                    href={resolveHref(l)}
                     aria-current={active ? "true" : undefined}
                     className={`border-b-2 pb-0.5 text-[13px] font-medium uppercase tracking-[0.08em] transition-colors ${
                       active
@@ -157,14 +168,16 @@ export default function Header() {
                 {links.map((l, i) => (
                   <motion.a
                     key={l.href}
-                    href={l.href}
+                    href={resolveHref(l)}
                     onClick={() => setOpen(false)}
-                    aria-current={activeSection === l.href.slice(1) ? "true" : undefined}
+                    aria-current={
+                      l.id !== null && activeSection === l.id ? "true" : undefined
+                    }
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.05 * i + 0.08 }}
                     className={`flex h-[52px] items-center border-b border-gold/20 font-serif text-[22px] transition-colors ${
-                      activeSection === l.href.slice(1)
+                      l.id !== null && activeSection === l.id
                         ? "text-burgundy"
                         : "text-espresso hover:text-burgundy"
                     }`}

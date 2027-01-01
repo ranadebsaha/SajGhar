@@ -66,7 +66,8 @@ numbers in components.
   `srcSetFor()` from `sajghorData.ts` (originals stay for lightbox/modal).
   Regenerate variants with sharp after adding or replacing any photo.
 - **SEO / agents:** `src/app/robots.ts` + `src/app/sitemap.ts` generate
-  `/robots.txt` and `/sitemap.xml`; `public/llms.txt` describes the business
+  `/robots.txt` and `/sitemap.xml` (sitemap lists `/` priority 1 and
+  `/gallery` priority 0.8); `public/llms.txt` describes the business
   for AI agents. Security headers (CSP, COOP, X-Frame-Options) live in
   `next.config.mjs`.
 - **Local SEO:** `src/app/page.tsx` emits two JSON-LD blocks - `BeautySalon`
@@ -101,10 +102,15 @@ numbers in components.
   dropdown options. Gallery photos are the exception — auto-generated, re-exported
   from here (below).
 - **Components** (`src/components/`): `BrandLogo` (SG monogram, see above),
-  `Header` (glass sticky + mobile drawer, scroll-spy active nav, Escape to close),
-  `Hero`, `SignatureCarousel` (Swiper EffectCoverflow), `BeforeAfter` (drag slider),
-  `Gallery` (wrapped filter pills + fullscreen lightbox), `Services` (rate chart
-  menu, wrapped category tabs on mobile, sans/tabular price figures),
+  `Header` (glass sticky + mobile drawer, scroll-spy active nav, Escape to close,
+  pathname-aware hash links), `Hero`, `SignatureCarousel` (Swiper EffectCoverflow),
+  `BeforeAfter` (drag slider), `Gallery` (homepage curated 6-photo preview -
+  `featured` picks from gallery.meta.json - uniform 3:4 frames + "View Full
+  Gallery" button), `GalleryBoard` (dedicated `/gallery` page: wrapped filter
+  tabs, uniform 3:4 grid, 12-per-page pagination with auto-scroll), `Lightbox`
+  (shared fullscreen modal - close X, Escape, prev/next arrows, WhatsApp
+  enquire button), `Services` (rate chart menu, wrapped category tabs on mobile,
+  sans/tabular price figures),
   `About`, `Testimonials`, `Faq` (editorial hairline accordion, drives the
   FAQPage JSON-LD in `page.tsx`), `EnquiryForm` (feedback form), `StudioInfo`
   (footer), `WhatsAppFloat` (floating WhatsApp button), `Reveal`, `WhatsAppIcon`.
@@ -118,10 +124,12 @@ numbers in components.
   (`galleryPhotos` + `galleryFilters`, re-exported from `sajghorData.ts`). It runs
   via `predev`/`build` in package.json, so adding or deleting a photo file — even
   via the GitHub web UI — updates the gallery and its filter tabs on the next dev
-  start, CI run, or Vercel deploy. Per-photo alt/title/tall/`hide` metadata lives
-  in `src/data/gallery.meta.json` (files without an entry appear with a
-  filename-derived title; `hide: true` keeps a file out of the gallery, e.g.
-  carousel-only photos). `signatureLooks` (carousel) and `certifications` stay
+  start, CI run, or Vercel deploy. Per-photo alt/title/tall/`hide`/`featured`
+  metadata lives in `src/data/gallery.meta.json` (files without an entry appear
+  with a filename-derived title; `hide: true` keeps a file out of the gallery,
+  e.g. carousel-only photos; `featured: true` marks a photo for the 6-photo
+  homepage curated preview - keep about 6 featured across
+  bridal/reception/mehndi/hair-skin). `signatureLooks` (carousel) and `certifications` stay
   hand-curated arrays in `sajghorData.ts`.
   OG images must be raster (JPG/PNG/WebP), never SVG - WhatsApp/Facebook
   do not render SVG preview cards.
@@ -163,7 +171,8 @@ numbers in components.
 - **No Three.js/WebGL** — the "2.5D luxury" feel comes from lightweight Framer
   Motion reveals + Swiper Coverflow + CSS perspective tilt, keeping the bundle
   small and mobile-data friendly.
-- **Vercel / static Next.js hosting** — the site is fully static (single page),
+- **Vercel / static Next.js hosting** — the site is fully static (two
+  prerendered routes: `/` and `/gallery`),
   so it prerenders at build time, loads fast on mobile data, and deploys to Vercel
   with zero configuration.
 - **Auto-generated gallery** — the gallery list used to be hand-written in
@@ -177,6 +186,15 @@ numbers in components.
   runners without access to those hosts. The variable woff2 files are now
   committed in `src/fonts/` and read from disk at build time, so lint /
   typecheck / build need zero network access.
+- **Dedicated `/gallery` route** — the homepage shows only a curated 6-photo
+  preview (`featured` flags in `gallery.meta.json`, uniform `aspect-[3/4]`
+  `object-cover object-top` frames, `gap-3 sm:gap-4`) with a
+  "View Full Gallery (N Photos)" button; the full filterable portfolio
+  (12 photos per page, auto-scroll to grid top on page change) lives at
+  `/gallery` (`src/app/gallery/page.tsx` + `GalleryBoard`), reusing the shared
+  `Lightbox`. Header/footer Gallery links point at `/gallery`; Header hash
+  links are pathname-aware (`usePathname`) and footer hash links are absolute
+  (`/#section`) so navigation works from both routes.
 - **Developer credit:** the footer bottom bar reads "Built by DevSaha Tech"
   linking to `https://devsaha.tech` (`target="_blank" rel="noopener noreferrer"`),
   sourced from the `developer` export in `src/data/sajghorData.ts` — never

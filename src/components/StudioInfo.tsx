@@ -6,14 +6,16 @@ import BrandLogo from "./BrandLogo";
 const linkCls =
   "flex min-h-[44px] w-fit items-center gap-2.5 text-sm text-ivory/85 transition-colors hover:text-gold";
 
+/* Absolute hash links: same-document scroll on the homepage, navigate home
+   first from other routes (e.g. /gallery). */
 const quickLinks = [
-  { label: "Looks", href: "#looks" },
-  { label: "Portfolio", href: "#portfolio" },
-  { label: "Rate Chart", href: "#rate-chart" },
-  { label: "About", href: "#about" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Feedback", href: "#feedback" },
+  { label: "Looks", href: "/#looks" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Rate Chart", href: "/#rate-chart" },
+  { label: "About", href: "/#about" },
+  { label: "Reviews", href: "/#reviews" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Feedback", href: "/#feedback" },
 ];
 
 export default function StudioInfo() {

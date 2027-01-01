@@ -23,8 +23,8 @@
 
 ## Pages
 
-- Homepage (services, rate chart, portfolio, reviews, feedback): https://sajghar.vercel.app
+- Homepage (services, rate chart, curated 6-photo portfolio preview, reviews, feedback): https://sajghar.vercel.app
+- Full portfolio gallery (all photos, category filters, pagination): https://sajghar.vercel.app/gallery
 - Rate chart section: https://sajghar.vercel.app/#rate-chart
-- Portfolio section: https://sajghar.vercel.app/#portfolio
 - About and certifications: https://sajghar.vercel.app/#about
 - FAQ section: https://sajghar.vercel.app/#faq
